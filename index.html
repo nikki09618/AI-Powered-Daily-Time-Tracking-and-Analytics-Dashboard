@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Time Tracker — Modular</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- AUTH -->
+    <section id="auth" class="card center">
+      <h1>Daily Time Tracker</h1>
+
+      <div id="auth-forms" class="auth-forms">
+        <div class="tabs">
+          <button id="tab-login" class="tab active">Login</button>
+          <button id="tab-signup" class="tab">Sign up</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="form-login" class="form">
+          <input id="login-email" type="email" placeholder="Email" />
+          <input id="login-password" type="password" placeholder="Password" />
+          <div class="row gap">
+            <button id="btn-login" class="btn primary">Login</button>
+            <button id="btn-google-login" class="btn ghost">Sign in with Google</button>
+          </div>
+        </div>
+
+        <!-- SIGNUP -->
+        <div id="form-signup" class="form hidden">
+          <input id="signup-name" placeholder="Display name (optional)" />
+          <input id="signup-email" type="email" placeholder="Email" />
+          <input id="signup-password" type="password" placeholder="Password" />
+          <div class="row gap">
+            <button id="btn-signup" class="btn primary">Sign up</button>
+          </div>
+        </div>
+      </div>
+
+      <small class="muted">Local demo auth — not for production. Use Google mock for UI testing.</small>
+    </section>
+
+    <!-- APP -->
+    <section id="app-screen" class="hidden">
+      <header class="topbar card">
+        <div class="brand">⏱ Daily Time Tracker</div>
+        <div class="row gap">
+          <div id="userBadge" class="muted"></div>
+          <button id="btn-logout" class="btn ghost">Logout</button>
+        </div>
+      </header>
+
+      <div class="container">
+        <aside class="panel card">
+          <label for="datePicker">Date</label>
+          <input id="datePicker" type="date" />
+
+          <div class="spaced">
+            <div class="muted">Remaining minutes</div>
+            <div id="remaining" class="big">1440</div>
+          </div>
+
+          <div id="activity-form" class="card small">
+            <h3 id="form-heading">Add activity</h3>
+            <input id="act-title" placeholder="Activity title" />
+            <input id="act-category" placeholder="Category (Work, Sleep...)" />
+            <input id="act-duration" type="number" placeholder="Duration (minutes)" min="1" />
+            <div class="row gap">
+              <button id="btn-add" class="btn primary">Add</button>
+              <button id="btn-clear" class="btn ghost">Clear</button>
+            </div>
+          </div>
+
+          <div>
+            <h4>Activities</h4>
+            <ul id="activity-list" class="list"></ul>
+          </div>
+
+          <div class="row gap" style="margin-top:10px">
+            <button id="btn-save" class="btn primary">Save Day</button>
+            <button id="btn-fetch" class="btn ghost">Fetch Day</button>
+            <button id="btn-analyse" class="btn analyze">Analyse</button>
+          </div>
+        </aside>
+
+        <main class="main card">
+          <div id="no-data" class="no-data hidden">
+            <div class="emoji">📭</div>
+            <h2>No data available</h2>
+            <p>Select a date and start logging your day — then click Save.</p>
+            <button id="cta-log" class="btn primary">Start logging</button>
+          </div>
+
+          <div id="dashboard" class="hidden">
+            <div class="summary row">
+              <div>
+                <h3 id="summary-date"></h3>
+                <div id="summary-total" class="muted">Total: 0m</div>
+              </div>
+              <div class="stats">
+                <div class="stat">
+                  <div class="label">Activities</div>
+                  <div id="stat-count" class="big">0</div>
+                </div>
+                <div class="stat">
+                  <div class="label">Categories</div>
+                  <div id="stat-cats" class="big">0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="charts row wrap">
+              <div class="chart card">
+                <h4>Time by category</h4>
+                <canvas id="pieCanvas" width="360" height="300"></canvas>
+                <ul id="legend" class="legend"></ul>
+              </div>
+
+              <div class="chart card">
+                <h4>Activity durations</h4>
+                <canvas id="barCanvas" width="600" height="300"></canvas>
+              </div>
+            </div>
+
+            <div id="breakdown" class="card">
+              <h4>Activity breakdown</h4>
+              <table id="table-breakdown" class="table">
+                <thead><tr><th>Title</th><th>Category</th><th>Minutes</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+          </div>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
